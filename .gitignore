@@ -1,0 +1,5 @@
+npm_data
+npm_letsencrypt
+mongodb_data
+.env
+docker-compose.yml

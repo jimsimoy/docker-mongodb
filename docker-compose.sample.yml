@@ -1,0 +1,23 @@
+services:
+  mongodb_<account>:
+    image: mongo@sha256:4b5bf3c2bb7516164f6dcb44acce4fdcb428abfe5771a1128304a0f34ab9ff7c
+    container_name: mongodb_<account>
+    restart: unless-stopped
+    volumes:
+      - ./mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:2701X:27017"    # Localhost only — no public internet access. Replace 2701X with the host port for this stack
+    networks:
+      - npm_proxy_<account>_mongodb
+
+networks:
+  npm_proxy_<account>_mongodb:
+    external: true
+
+volumes:
+  mongodb_data:
